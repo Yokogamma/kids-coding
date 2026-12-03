@@ -2,16 +2,16 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#bfe3ff">
 <title>Робот и карточки</title>
 <style>
 :root{--c:110px;--s:72px;--p:96px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
 body{font-family:system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;
   background:linear-gradient(#bfe3ff 0%,#e6f5ff 55%,#bfe6a8 55%,#a9d98e 100%);
-  touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 button{font:inherit;border:0;padding:0;cursor:pointer;background:none;touch-action:manipulation}
 svg{display:block;width:100%;height:100%}
 
@@ -133,9 +133,18 @@ svg{display:block;width:100%;height:100%}
 #left{display:flex;align-items:center;gap:10px}
 #home{display:none;width:48px;height:48px;border-radius:50%;background:#ffffffb0;padding:10px}
 #home.on{display:block}
-body.compact #top{position:absolute;left:0;right:0;top:0;height:48px;z-index:7;padding:0 max(10px,env(safe-area-inset-left))}
+body.compact #top{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);height:44px;z-index:7;padding:0 max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px))}
+body.compact #dots{gap:2px}
+body.compact .dot{width:20px;height:20px}
+body.compact .dot i{width:9px;height:9px}
+body.compact .dot.cur i{width:15px;height:15px}
 body.compact #home,body.compact #snd{width:40px;height:40px;padding:8px}
-body.compact #panel{padding:8px 10px max(26px,env(safe-area-inset-bottom));gap:8px;border-radius:20px 20px 0 0}
+body.compact #panel{padding:7px max(10px,env(safe-area-inset-right,0px)) max(22px,calc(env(safe-area-inset-bottom,0px) + 8px)) max(10px,env(safe-area-inset-left,0px));gap:7px;border-radius:18px 18px 0 0}
+body.compact #stage{padding-bottom:6px}
+body.compact #row{gap:10px}
+body.compact #slots{gap:4px;flex-wrap:nowrap}
+body.compact .slot,body.compact .card{border-radius:12px}
+body.compact .slot{border-width:2px}
 body.compact #pal{gap:16px}
 body.compact #pal .card{border-radius:16px}
 body.compact #go{width:calc(var(--s)*1.15);height:calc(var(--s)*1.15);padding:calc(var(--s)*.28)}
@@ -259,10 +268,11 @@ const sfx={
 function layout(){
   const st=$('stage'),w=innerWidth,h=innerHeight,compact=h<560,R=document.documentElement.style;
   document.body.classList.toggle('compact',compact);
-  const s=Math.max(44,Math.min(76,Math.floor((w-(compact?140:190))/MAX-6)));
+  let s=Math.max(40,Math.min(76,Math.floor((w-(compact?150:190))/MAX-(compact?4:6))));
+  if(compact)s=Math.min(s,Math.round(h*.2));
   R.setProperty('--s',s+'px');
-  R.setProperty('--p',(compact?Math.max(54,Math.min(72,Math.round(h*.17))):96)+'px');
-  const c=Math.max(44,Math.floor(Math.min(130,(w-70)/(cells+.9),st.clientHeight/(compact?1.55:1.75))));
+  R.setProperty('--p',(compact?Math.max(52,Math.min(72,Math.round(h*.18))):96)+'px');
+  const c=Math.max(44,Math.floor(Math.min(130,(w-70)/(cells+.9),(st.clientHeight-(compact?6:10))/(compact?1.5:1.75))));
   R.setProperty('--c',c+'px');
   track.style.width=cells*c+'px';
   place(pos,0);
@@ -414,7 +424,16 @@ $('snd').classList.toggle('off',!soundOn);
 $('snd').onclick=()=>{soundOn=!soundOn;$('snd').classList.toggle('off',!soundOn);save();if(soundOn)sfx.tap();};
 addEventListener('resize',layout);
 /* локальный файл: первое касание разворачивает игру на весь экран */
-if(location.protocol==='file:')addEventListener('pointerdown',()=>{try{const p=document.documentElement.requestFullscreen();if(p)p.catch(()=>{})}catch(e){}},{once:true});
+function goFull(){
+  if(document.fullscreenElement)return;
+  try{const p=document.documentElement.requestFullscreen({navigationUI:'hide'});
+    if(p)p.then(()=>{try{const o=screen.orientation.lock('landscape');if(o)o.catch(()=>{})}catch(e){}}).catch(()=>{});}catch(e){}
+}
+if(location.protocol==='file:')addEventListener('pointerdown',goFull,{once:true});
+/* телефон: каждое касание вне полного экрана разворачивает игру и кладёт её горизонтально */
+const PHONE=Math.max(screen.width,screen.height)<1000&&matchMedia('(pointer:coarse)').matches;
+if(PHONE&&top===self&&!matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches)
+  addEventListener('pointerup',e=>{if(e.pointerType==='touch')goFull();});
 addEventListener('contextmenu',e=>e.preventDefault());
 /* на сайте: кнопка «домой» и офлайн-кэш */
 if(/^https?:$/.test(location.protocol)&&top===self){
