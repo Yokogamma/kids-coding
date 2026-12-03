@@ -427,13 +427,13 @@ addEventListener('resize',layout);
 function goFull(){
   if(document.fullscreenElement)return;
   try{const p=document.documentElement.requestFullscreen({navigationUI:'hide'});
-    if(p)p.then(()=>{try{const o=screen.orientation.lock('landscape');if(o)o.catch(()=>{})}catch(e){}}).catch(()=>{});}catch(e){}
+    if(p)p.then(lockLand).catch(()=>{});}catch(e){}
 }
+function lockLand(){try{const o=screen.orientation.lock('landscape');if(o)o.catch(()=>{})}catch(e){}}
 if(location.protocol==='file:')addEventListener('pointerdown',goFull,{once:true});
 /* телефон: каждое касание вне полного экрана разворачивает игру и кладёт её горизонтально */
 const PHONE=Math.max(screen.width,screen.height)<1000&&matchMedia('(pointer:coarse)').matches;
-if(PHONE&&top===self&&!matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches)
-  addEventListener('pointerup',e=>{if(e.pointerType==='touch')goFull();});
+if(PHONE&&top===self){lockLand();addEventListener('pointerup',e=>{if(e.pointerType==='touch')goFull();});}
 addEventListener('contextmenu',e=>e.preventDefault());
 /* на сайте: кнопка «домой» и офлайн-кэш */
 if(/^https?:$/.test(location.protocol)&&top===self){

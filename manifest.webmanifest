@@ -5,8 +5,8 @@
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
-  "orientation": "landscape",
+  "display": "standalone",
+  "orientation": "any",
   "background_color": "#bfe3ff",
   "theme_color": "#bfe3ff",
   "icons": [
