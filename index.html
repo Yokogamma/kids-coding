@@ -22,6 +22,9 @@ nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
 .brand img{width:34px;height:34px;border-radius:9px}
 nav a.l{color:var(--mute);text-decoration:none;font-size:15px;white-space:nowrap}
 nav a.l:hover{color:var(--ink)}
+.lang{display:flex;background:#eef1f4;border-radius:999px;padding:3px}
+.lang button{font:inherit;font-size:13px;font-weight:700;border:0;background:none;color:var(--mute);padding:5px 11px;border-radius:999px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px #0002}
 .hero{background:linear-gradient(#bfe3ff,#e6f5ff 70%,var(--cream));padding:56px 0 40px}
 .hero .wrap{display:flex;align-items:center;gap:40px}
 .hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.1;margin:0 0 16px;letter-spacing:-.5px;text-wrap:balance}
@@ -56,7 +59,9 @@ a.game:hover{transform:translateY(-3px);box-shadow:0 9px 0 #0000000d}
 footer{padding:26px 0 40px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media(max-width:720px){
-  nav a.l.opt{display:none}
+  nav a.l{display:none}
+  nav .wrap{gap:10px;padding:0 16px}
+  .brand{font-size:15px;min-width:0}
   .hero{padding:32px 0 24px}
   .hero .wrap{flex-direction:column-reverse;align-items:flex-start;gap:24px}
   .hero .art{width:min(220px,60vw);align-self:center}
@@ -67,17 +72,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <body>
 <nav><div class="wrap">
   <a class="brand" href="./"><img src="icon.svg" alt="">Programming for kids</a>
-  <a class="l" href="#games">Игры</a>
-  <a class="l opt" href="#about">О проекте</a>
-  <a class="l opt" href="#install">Установка</a>
+  <a class="l" href="#games" data-i="t0">Игры</a>
+  <a class="l opt" href="#about" data-i="t1">О проекте</a>
+  <a class="l opt" href="#install" data-i="t2">Установка</a>
   <a class="l opt" href="https://github.com/Yokogamma/kids-coding">GitHub</a>
+  <div class="lang" role="group" aria-label="Language"><button data-l="ru">RU</button><button data-l="en">EN</button></div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
   <div>
-    <h1>Программирование для малышей</h1>
-    <p>Короткие игры без чтения для детей от 4 лет. Ребёнок собирает программу из карточек, робот выполняет её буквально, а ошибки чинятся вместе.</p>
-    <a class="btn" href="robot/"><svg viewBox="0 0 48 48"><path d="M10 4l32 20-32 20z" fill="#fff"/></svg>Играть</a>
+    <h1 data-i="t3">Программирование для малышей</h1>
+    <p data-i="t4">Короткие игры без чтения для детей от 4 лет. Ребёнок собирает программу из карточек, робот выполняет её буквально, а ошибки чинятся вместе.</p>
+    <a class="btn" href="robot/"><svg viewBox="0 0 48 48"><path d="M10 4l32 20-32 20z" fill="#fff"/></svg><span data-i="t5">Играть</span></a>
   </div>
   <div class="art"><svg style="display:block;width:100%;height:100%" viewBox="0 0 200 200">
       <rect x="8" y="150" width="56" height="22" rx="8" fill="#ffe9b8"/><rect x="72" y="150" width="56" height="22" rx="8" fill="#f4d9a0"/><rect x="136" y="150" width="56" height="22" rx="8" fill="#f4d9a0"/>
@@ -90,7 +96,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div></header>
 
 <section id="games"><div class="wrap">
-  <h2>Игры</h2>
+  <h2 data-i="t0">Игры</h2>
   <div class="games">
     <a class="game" href="robot/">
       <div class="pic"><svg style="display:block;width:100%;height:100%" viewBox="0 0 200 200">
@@ -102,40 +108,53 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <g transform="translate(148 14)"><rect width="38" height="38" rx="9" fill="#9a5fe0"/><circle cx="19" cy="22" r="7" fill="#ffcf3f"/><path d="M19 5v6" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></g>
     </svg></div>
       <div class="body">
-        <h3>Робот и карточки</h3>
-        <p>Перетащи карточки «вперёд», «прыжок» и «возьми» на пульт и нажми «Пуск». Десять уровней: от короткой прямой дорожки до двух луж.</p>
-        <div class="tags"><span>от 4 лет</span><span>5–10 минут</span><span>палец или мышь</span></div>
-        <div class="go">Играть →</div>
+        <h3 data-i="t6">Робот и карточки</h3>
+        <p data-i="t7">Перетащи карточки «вперёд», «прыжок» и «возьми» на пульт и нажми «Пуск». Десять уровней: от короткой прямой дорожки до двух луж.</p>
+        <div class="tags"><span data-i="t8">от 4 лет</span><span data-i="t9">5–10 минут</span><span data-i="t10">палец или мышь</span></div>
+        <div class="go" data-i="t11">Играть →</div>
       </div>
     </a>
-    <div class="game soon">Следующие игры появятся здесь</div>
+    <div class="game soon" data-i="t12">Следующие игры появятся здесь</div>
   </div>
 </div></section>
 
 <section id="about" class="alt"><div class="wrap">
-  <h2>О проекте</h2>
+  <h2 data-i="t1">О проекте</h2>
   <ul class="facts">
-    <li><b>Без чтения</b><span>В играх только картинки и значки. Ребёнку не нужно уметь читать.</span></li>
-    <li><b>Ошибка — не наказание</b><span>Робот делает ровно то, что в программе. Если не получилось, программа остаётся на пульте и её можно починить.</span></li>
-    <li><b>Без очков и таймеров</b><span>Нет жизней, рейтингов, рекламы и покупок.</span></li>
-    <li><b>Короткие сессии</b><span>После пяти уровней робот ложится спать. Продолжить может взрослый.</span></li>
+    <li><b data-i="t13">Без чтения</b><span data-i="t14">В играх только картинки и значки. Ребёнку не нужно уметь читать.</span></li>
+    <li><b data-i="t15">Ошибка — не наказание</b><span data-i="t16">Робот делает ровно то, что в программе. Если не получилось, программа остаётся на пульте и её можно починить.</span></li>
+    <li><b data-i="t17">Без очков и таймеров</b><span data-i="t18">Нет жизней, рейтингов, рекламы и покупок.</span></li>
+    <li><b data-i="t19">Короткие сессии</b><span data-i="t20">После пяти уровней робот ложится спать. Продолжить может взрослый.</span></li>
   </ul>
 </div></section>
 
 <section id="install"><div class="wrap">
-  <h2>Установка на телефон или планшет</h2>
+  <h2 data-i="t21">Установка на телефон или планшет</h2>
   <div class="how">
-    <div><b>Android</b><span>Откройте этот сайт в Chrome → меню → «Установить приложение».</span></div>
-    <div><b>iPhone, iPad</b><span>Откройте в Safari → «Поделиться» → «На экран „Домой“».</span></div>
-    <div><b>Без интернета</b><span>После первого открытия игры работают офлайн. На телефоне держите его горизонтально.</span></div>
+    <div><b>Android</b><span data-i="t22">Откройте этот сайт в Chrome → меню → «Установить приложение».</span></div>
+    <div><b>iPhone, iPad</b><span data-i="t23">Откройте в Safari → «Поделиться» → «На экран „Домой“».</span></div>
+    <div><b data-i="t24">Без интернета</b><span data-i="t25">После первого открытия игры работают офлайн. На телефоне держите его горизонтально.</span></div>
   </div>
 </div></section>
 
 <footer><div class="wrap">
-  <span>Выход из игры в это меню — кнопка с домиком в левом верхнем углу.</span>
-  <a href="https://github.com/Yokogamma/kids-coding">Исходный код на GitHub</a>
+  <span data-i="t26">Выход из игры в это меню — кнопка с домиком в левом верхнем углу.</span>
+  <a href="https://github.com/Yokogamma/kids-coding" data-i="t27">Исходный код на GitHub</a>
 </div></footer>
 <script>
+const EN={"t0": "Games", "t1": "About", "t2": "Install", "t3": "Programming for little kids", "t4": "Short games with no reading, for children aged 4 and up. Your child builds a program from cards, the robot follows it to the letter, and you fix the mistakes together.", "t5": "Play", "t6": "Robot and Cards", "t7": "Drag the “forward”, “jump” and “take” cards onto the panel and press Play. Ten levels, from a short straight path to two puddles.", "t8": "ages 4+", "t9": "5–10 minutes", "t10": "finger or mouse", "t11": "Play →", "t12": "More games will appear here", "t13": "No reading", "t14": "The games use only pictures and icons. Your child doesn't need to know how to read.", "t15": "Mistakes aren't punished", "t16": "The robot does exactly what the program says. If it didn't work, the program stays on the panel and can be fixed.", "t17": "No scores or timers", "t18": "No lives, leaderboards, ads or purchases.", "t19": "Short sessions", "t20": "After five levels the robot goes to sleep. A grown-up can continue.", "t21": "Install on a phone or tablet", "t22": "Open this site in Chrome → menu → “Install app”.", "t23": "Open it in Safari → Share → “Add to Home Screen”.", "t24": "Offline", "t25": "After the first visit the games work without internet. Hold the phone horizontally.", "t26": "To leave a game and return to this menu, tap the house button in the top-left corner.", "t27": "Source code on GitHub"};
+const RU={};document.querySelectorAll('[data-i]').forEach(e=>RU[e.dataset.i]=e.textContent);
+function setLang(l,keep){
+  const d=l==='en'?EN:RU;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=d[e.dataset.i]);
+  document.documentElement.lang=l;document.title=d.t3;
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  if(keep)try{localStorage.setItem('kids-lang',l)}catch(e){}
+}
+let lang=null;try{lang=localStorage.getItem('kids-lang')}catch(e){}
+if(lang!=='ru'&&lang!=='en')lang=/^(ru|uk|be|kk)/i.test(navigator.language||'')?'ru':'en';
+setLang(lang);
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l,true));
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
