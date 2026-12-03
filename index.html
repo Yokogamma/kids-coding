@@ -165,7 +165,9 @@ setLang(lang);
 /* после игры снимаем блокировку поворота: меню можно смотреть вертикально */
 try{screen.orientation.unlock()}catch(e){}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l,true));
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)location.reload();});
+  navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
 </body>
 </html>

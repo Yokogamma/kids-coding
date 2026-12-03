@@ -98,9 +98,10 @@ svg{display:block;width:100%;height:100%}
 .star{position:absolute;width:calc(var(--c)*.3);height:calc(var(--c)*.3);bottom:calc(var(--c)*.9);z-index:5;pointer-events:none;
   animation:float 2.2s ease-out forwards}
 @keyframes float{0%{opacity:0;transform:translateY(20px) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translateY(calc(var(--c)*-1)) scale(1) rotate(40deg)}}
-#next{position:absolute;top:8%;left:50%;width:112px;height:112px;margin-left:-56px;border-radius:50%;background:#3fae5a;padding:26px;
-  box-shadow:0 8px 0 #2b8443;display:none;animation:pulse 1.6s ease-in-out infinite}
-#next.on{display:block}
+/* «дальше» встаёт на место «пуска», чтобы её ничто не перекрывало */
+#next{flex:none;width:calc(var(--s)*1.35);height:calc(var(--s)*1.35);border-radius:50%;background:#ffab1a;padding:calc(var(--s)*.32);box-shadow:0 7px 0 #c97f00;display:none;animation:pulse 1.4s ease-in-out infinite}
+.won #next{display:block}
+.won #go{display:none}
 @keyframes pulse{50%{transform:scale(1.07)}}
 
 /* пульт */
@@ -149,7 +150,7 @@ body.compact .slot{border-width:2px}
 body.compact #pal{order:-1;gap:8px;padding-right:14px;border-right:3px dotted #d9d3c3}
 body.compact #pal .card{border-radius:14px;box-shadow:0 4px 0 #0003}
 body.compact #go{width:calc(var(--s)*1.15);height:calc(var(--s)*1.15);padding:calc(var(--s)*.28)}
-body.compact #next{width:84px;height:84px;margin-left:-42px;padding:20px;top:16%}
+body.compact #next{width:calc(var(--s)*1.15);height:calc(var(--s)*1.15);padding:calc(var(--s)*.27)}
 body.compact #sun{width:52px;height:52px;top:22%}
 .slot.full .card.pop{animation:pop .22s ease-out}
 @keyframes pop{from{transform:scale(.6)}70%{transform:scale(1.12)}}
@@ -177,7 +178,6 @@ body.compact .cloud{zoom:.6}
 
 <div id="stage">
   <div id="sky"><div id="sun"></div></div>
-  <button id="next" aria-label="дальше"><svg viewBox="0 0 48 48"><path d="M6 24h30M24 10l14 14-14 14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div id="track">
     <div class="tiles" id="tiles"></div>
     <div id="end"></div>
@@ -189,6 +189,7 @@ body.compact .cloud{zoom:.6}
 <div id="panel">
   <div id="row"><div id="slots"></div>
     <button id="go" aria-label="пуск"><svg viewBox="0 0 48 48"><path d="M12 6l30 18-30 18z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></button>
+    <button id="next" aria-label="дальше"><svg viewBox="0 0 48 48"><path d="M6 24h30M24 10l14 14-14 14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <div id="pal"></div>
 </div>
@@ -307,7 +308,7 @@ function build(){
   $('tiles').innerHTML='';
   for(let i=0;i<cells;i++){const d=document.createElement('div');d.className='cell'+(i===0?' start':'')+((L.pud||[]).includes(i)?' pud':'');$('tiles').appendChild(d);}
   endKind=ENDS[lvl%ENDS.length];$('end').className='e-'+endKind;
-  putToy();ghost.classList.remove('on');robot.className='';hop.className='hop';$('next').classList.remove('on');
+  putToy();ghost.classList.remove('on');robot.className='';hop.className='hop';document.body.classList.remove('won');
   const kinds=['fwd'];if(L.jump)kinds.push('jump');if(L.take)kinds.push('take');
   $('pal').innerHTML='';
   kinds.forEach(k=>{const b=document.createElement('button');b.className='card k-'+k+(seen[k]||k==='fwd'?'':' new');b.innerHTML=ICON[k];
@@ -419,10 +420,10 @@ async function win(){
     s.style.left=(pos*c+(i-2)*c*.32+c*.35)+'px';s.style.animationDelay=i*.15+'s';track.appendChild(s);setTimeout(()=>s.remove(),3200);}
   best=Math.max(best,lvl+1);session++;
   lvl=lvl+1<LEVELS.length?lvl+1:4;save();
-  await sleep(1500);$('next').classList.add('on');
+  await sleep(1500);document.body.classList.add('won');
 }
 $('next').onclick=()=>{
-  $('next').classList.remove('on');
+  document.body.classList.remove('won');
   if(session>=SESSION){session=0;rest();}
   build();
 };
@@ -453,7 +454,9 @@ addEventListener('contextmenu',e=>e.preventDefault());
 /* на сайте: кнопка «домой» и офлайн-кэш */
 if(/^https?:$/.test(location.protocol)&&top===self){
   $('home').classList.add('on');
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
+  if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!running)location.reload();});
+    navigator.serviceWorker.register('../sw.js').catch(()=>{});}
 }
 build();
 </script>
